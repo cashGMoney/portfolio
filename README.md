@@ -9,6 +9,8 @@ A plain HTML and CSS portfolio that runs on GitHub Pages. No build tools needed.
 | `index.html` | Home page |
 | `projects.html` | List of all projects |
 | `projects/red-rock-admissions.html` | Red Rock admissions case study with the video |
+| `projects/fort-tabby-campground.html` | Fort Tabby campground case study with the overview video |
+| `assets/video/` | Self-hosted videos (the Fort Tabby overview) |
 | `about.html` | Bio, skills, experience, education |
 | `assets/css/style.css` | All styling. Colors and font are at the top. |
 | `assets/img/` | Screenshots, headshot, favicon |

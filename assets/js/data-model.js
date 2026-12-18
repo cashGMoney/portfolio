@@ -1,11 +1,13 @@
 /* ==========================================================
-   Interactive data model for the Red Rock admissions CRM.
+   Interactive data models for the case studies.
 
    Usage:
      <div class="dm" data-model="interactive"></div>   clickable diagram
      <div class="dm" data-model="static"></div>        preview only
+   Add data-set="fort-tabby" to draw the Fort Tabby model instead of
+   Red Rock (the default).
 
-   To change the diagram, edit MODULES and LINKS below.
+   To change a diagram, edit its MODULES and LINKS below.
    ========================================================== */
 
 (function () {
@@ -13,7 +15,8 @@
 
   // Each module: display name, short description, and its position in
   // the wide (desktop) and narrow (phone) layouts. Positions are centers.
-  var MODULES = {
+  // ---------- Red Rock Technical College ----------
+  var RR_MODULES = {
     testing:  { name: "Testing Center.RR", group: "students",  wide: [110, 70],  narrow: [92, 40],
       about: "Accuplacer bookings from Zoho Bookings, with math, reading, writing and essay scores." },
     inquiries:{ name: "Inquiries.RR", group: "students",       wide: [420, 50],  narrow: [268, 40],
@@ -37,14 +40,14 @@
   };
 
   // Color groups. The colors themselves live in style.css (.grp-*).
-  var GROUPS = {
+  var RR_GROUPS = {
     students: "Student records",
     catalog:  "Programs and scheduling",
     costs:    "Costs and materials"
   };
 
   // Connections between modules (lookups in Zoho). Order doesn't matter.
-  var LINKS = [
+  var RR_LINKS = [
     ["testing", "apps"],
     ["inquiries", "apps"],
     ["inquiries", "programs"],
@@ -63,10 +66,52 @@
     ["cohorts", "materials"]
   ];
 
-  var LAYOUTS = {
+  var RR_LAYOUTS = {
     wide:   { width: 960, height: 470 },
     narrow: { width: 360, height: 575, centerX: 180 }
   };
+  // ---------- Fort Tabby campground ----------
+  var FT_MODULES = {
+    tasks:     { name: "Tasks", group: "costs",        wide: [480, 55],  narrow: [180, 40],
+      about: "Zoho's built-in tasks. Workflows create a reply reminder for every new inquiry and a deposit refund task at check-out." },
+    guests:    { name: "Guests.FT", group: "students", wide: [170, 140], narrow: [92, 135],
+      about: "Everyone who books, asks about a stay or fills in the contact form, with booking source, total stays and lifetime spend." },
+    units:     { name: "Units.FT", group: "catalog",   wide: [790, 140], narrow: [268, 135],
+      about: "The 13 rentable spots (tipis, camp trailer, campsites, tent sites and pavilion), with rates, occupancy and hookups." },
+    res:       { name: "Reservations.FT", group: "students", wide: [480, 240], narrow: [180, 245],
+      about: "Every stay from first inquiry to deposit refund. A Blueprint moves it through each stage, and formulas work out nights, extra guests and key dates." },
+    payments:  { name: "Payments.FT", group: "costs",  wide: [170, 340], narrow: [92, 355],
+      about: "Every dollar in or out (stays, deposits, extras, refunds), so income lives in the CRM instead of a separate spreadsheet." },
+    turnovers: { name: "Turnovers.FT", group: "costs", wide: [790, 340], narrow: [268, 355],
+      about: "The cleaning and inspection after each check-out, with damage notes and photos. Created automatically at check-out." },
+    packages:  { name: "Packages.FT", group: "catalog", wide: [480, 425], narrow: [180, 465]
+      , about: "Bundled deals such as a family reunion or weekly stay, ready for when the owners start offering them." }
+  };
+  var FT_GROUPS = {
+    students: "Guests and bookings",
+    catalog:  "Units and packages",
+    costs:    "Money and operations"
+  };
+  var FT_LINKS = [
+    ["res", "guests"],
+    ["res", "units"],
+    ["res", "packages"],
+    ["res", "tasks"],
+    ["payments", "res"],
+    ["payments", "guests"],
+    ["turnovers", "res"],
+    ["turnovers", "units"]
+  ];
+  var FT_LAYOUTS = {
+    wide:   { width: 960, height: 470 },
+    narrow: { width: 360, height: 500, centerX: 180 }
+  };
+
+  var MODELS = {
+    "red-rock":   { modules: RR_MODULES, groups: RR_GROUPS, links: RR_LINKS, layouts: RR_LAYOUTS },
+    "fort-tabby": { modules: FT_MODULES, groups: FT_GROUPS, links: FT_LINKS, layouts: FT_LAYOUTS }
+  };
+
   var NODE_H = 36;
   var SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -80,7 +125,7 @@
     return Math.round(name.length * 7.6 + 44);
   }
 
-  function neighbors(id) {
+  function neighbors(id, LINKS) {
     var out = [];
     LINKS.forEach(function (l) {
       if (l[0] === id) out.push(l[1]);
@@ -119,6 +164,8 @@
   }
 
   function build(container) {
+    var model = MODELS[container.getAttribute("data-set")] || MODELS["red-rock"];
+    var MODULES = model.modules, GROUPS = model.groups, LINKS = model.links, LAYOUTS = model.layouts;
     var interactive = container.getAttribute("data-model") === "interactive";
     var selected = null;
     var currentLayout = null;
@@ -158,7 +205,7 @@
       svg = el("svg", {
         viewBox: "0 0 " + L.width + " " + L.height,
         role: interactive ? "group" : "img",
-        "aria-label": "Data model with ten connected modules" + (interactive ? ". Select a module to highlight its connections." : "")
+        "aria-label": "Data model with " + Object.keys(MODULES).length + " connected modules" + (interactive ? ". Select a module to highlight its connections." : "")
       });
       edgeLayer = el("g", { "class": "dm-edges" });
       nodeLayer = el("g", { "class": "dm-nodes" });
@@ -218,7 +265,7 @@
 
     function select(id, silent) {
       selected = id;
-      var linked = id ? neighbors(id) : [];
+      var linked = id ? neighbors(id, LINKS) : [];
       container.classList.toggle("has-selection", !!id);
 
       Object.keys(nodeEls).forEach(function (key) {

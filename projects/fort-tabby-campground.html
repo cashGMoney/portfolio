@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fort Tabby Campground Booking CRM | Cash Gines</title>
+  <meta name="description" content="Case study and video: a Zoho CRM that brings bookings, payments, deposits and cleaning for a small Utah campground into one system.">
+  <!-- Preview shown when this page is shared on LinkedIn -->
+  <meta property="og:title" content="Building a booking CRM in Zoho for Fort Tabby campground">
+  <meta property="og:description" content="How I replaced email, payment apps and spreadsheets with one system for bookings, deposits, cleaning and income.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="../assets/img/fort-tabby-poster.jpg">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/data-model.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Cash Gines</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../projects.html" aria-current="page">Projects</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head page-head-case">
+      <div class="wrap wrap-narrow">
+        <header class="case-header">
+          <a class="back-link" href="../projects.html">All projects</a>
+          <h1>A booking system for Fort Tabby campground</h1>
+          <p class="lead">A small campground run by its two owners, with bookings, payments, deposits and cleaning spread across Airbnb, email, phone, payment apps and spreadsheets. I interviewed the owner, mapped how a stay really works from first message to deposit refund and built a Zoho CRM that keeps all of it in one place.</p>
+          <dl class="facts">
+            <div><dt>Role</dt><dd>Solo build, from discovery to delivery</dd></div>
+            <div><dt>Platform</dt><dd>Zoho CRM and Zoho Forms</dd></div>
+            <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
+            <div><dt>Context</dt><dd>CRM Administration, Dixie Tech</dd></div>
+          </dl>
+        </header>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="case-video" aria-label="Video overview">
+        <div class="media-frame">
+          <video controls preload="metadata" playsinline poster="../assets/img/fort-tabby-poster.jpg">
+            <source src="../assets/video/fort-tabby-overview.mp4" type="video/mp4">
+            Your browser can't play this video. <a href="../assets/video/fort-tabby-overview.mp4">Download the overview video</a>.
+          </video>
+        </div>
+      </section>
+    </div>
+
+    <div class="wrap wrap-narrow">
+
+      <article class="case-body">
+        <h2>The problem</h2>
+        <p>Fort Tabby is a small, owner-run glamping and camping property on about three and a half acres beside the Duchesne River in Tabiona, Utah. It rents three tipis, a camp trailer, three 30-amp campsites, four tent sites and a pavilion, and the two owners run everything themselves.</p>
+        <p>Airbnb handles bookings for the tipis and the trailer. Everything else went through one owner's email, phone, Venmo and PayPal, and a set of Google Sheets: direct bookings, the $250 security deposit, extras sold on site, check-in, cleaning and income. She was the only link between all of those places, and she told me she had already lost track of at least one arrival.</p>
+
+        <h2>How I approached it</h2>
+        <p>I reviewed the Fort Tabby website and the Airbnb listings, then interviewed the owner using a question sheet she could fill in and correct afterward. I wrote up every step of a stay, from the first message to the deposit refund, and logged 17 specific problems with IDs across bookings, money, operations and growth, plus 13 open questions for the owners to confirm. From there I created:</p>
+        <ul>
+          <li>A summary of how the business runs today, with every problem and how it affects the business</li>
+          <li>A current-state workflow covering both the Airbnb and direct booking paths</li>
+          <li>A data model for six custom modules and the lookups between them</li>
+          <li>System documentation listing every module, field, automation, form, report and dashboard, written for the owners</li>
+        </ul>
+
+        <h2>What I found</h2>
+        <ul class="problems">
+          <li><strong>Bookings lived in two places</strong>Direct bookings were kept in sync with Airbnb by blocking dates by hand.</li>
+          <li><strong>No view of the day</strong>Arrivals and departures had to be pieced together from email, Airbnb and a spreadsheet.</li>
+          <li><strong>Income sat in a separate sheet</strong>Payments came through Airbnb, Venmo, PayPal, cash and card, and were logged by hand.</li>
+          <li><strong>Deposits weren't tracked</strong>$250 deposits and their refunds within 10 days relied on memory.</li>
+          <li><strong>Cleaning wasn't tracked</strong>There was no checkout inspection and no record of which units were ready.</li>
+          <li><strong>No guest records</strong>Outside Airbnb, there was no way to reach past guests or spot repeat visitors.</li>
+        </ul>
+
+        <h2>The solution</h2>
+        <ul>
+          <li><strong>Six custom modules in their own teamspace.</strong> Guests, Units, Packages, Reservations, Payments and Turnovers, all built from scratch rather than adapted from Zoho's standard modules, so every field fits how a campground works.</li>
+          <li><strong>One path for every stay.</strong> A Blueprint moves each reservation through Inquiry, Booked, Checked In, Checked Out and Completed, or Cancelled. Each step asks for what it needs: the unit, dates, price and booking channel to confirm, and the guest count and deposit at check-in.</li>
+          <li><strong>The math done for them.</strong> Formulas work out the number of nights, extra guests over the four included and their $10-a-night charge, the 14-day cancellation deadline and the date the deposit refund is due. Rollups total what each reservation has paid and each guest's stays and lifetime spend.</li>
+          <li><strong>Automation for the things that were forgotten.</strong> A new inquiry creates a task to reply by the next day. Checking a guest out creates a cleaning record for that unit and a high-priority task to inspect it and refund the deposit within 10 days.</li>
+          <li><strong>A branded contact form.</strong> A Zoho Form on a forest-and-river background creates a guest record for every person who reaches out, with the booking source set automatically.</li>
+          <li><strong>Income in the CRM.</strong> Every payment in or out is tied to its reservation and guest, replacing the separate income spreadsheet. Security deposits are kept out of income because they're refunded.</li>
+          <li><strong>Today's agenda at a glance.</strong> The owner's top request was to see the day without digging. A Fort Tabby Today home page lists arrivals and departures for today, arrivals for the next seven days, deposit refunds due, units to clean and open tasks.</li>
+          <li><strong>Reports and a dashboard.</strong> Five reports and a six-tile dashboard show income by month and by payment method, stay revenue by unit, where guests come from and how many deposits are still being held.</li>
+        </ul>
+      <figure class="figure">
+        <div class="dm" data-model="interactive" data-set="fort-tabby"></div>
+        <figcaption>The data model. Select any module to highlight what it connects to. Reservations sit at the center, tying each stay to its guest, unit, payments and cleaning.</figcaption>
+      </figure>
+
+
+        <h2>Project documents</h2>
+        <p>The system documentation I handed over with the build. It opens as a PDF in a new tab.</p>
+        <ul class="docs">
+          <li>
+            <a class="doc-card" href="../assets/docs/fort-tabby-system-documentation.pdf" target="_blank" rel="noopener">
+              <span class="doc-thumb"><img src="../assets/img/docs/fort-tabby-system-documentation.jpg" alt="" loading="lazy"></span>
+              <span class="doc-body">
+                <span class="doc-title">System documentation</span>
+                <span class="doc-desc">Every module, field, automation, form, report and dashboard, with its purpose.</span>
+                <span class="doc-meta">PDF · 6 pages</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+
+        <h2>What I learned</h2>
+        <!-- Draft: rewrite this in your own words -->
+        <p>Working with a real business changed what "done" meant. The owner didn't need every feature Zoho offers. She needed to stop holding the day in her head, so the home page mattered more than any single automation. Testing the whole flow with a realistic sample guest also paid off: it showed that the reply-to-inquiry task never fired when a reservation was moved to Inquiry by the Blueprint after it was created. Changing the rule to run on create or edit fixed it before the owners ever relied on it.</p>
+
+        <h2>What I'd add next</h2>
+        <p>A calendar sync with Airbnb so direct bookings block dates automatically, an online booking page for campsites and tent sites, follow-up emails after each stay for reviews and the newsletter, a request form for packages and the pavilion, a signed rental agreement at check-in, and limited-access profiles for family members who help out.</p>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="../contact.html">Share feedback on this project</a>
+          <a class="btn btn-secondary" href="../projects.html">See all projects</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <h2>Let's connect</h2>
+          <p>I always enjoy meeting people who work in CRM, data and business systems, whether it's swapping ideas or a conversation about what's next.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a class="btn btn-light" href="../contact.html">Get in touch</a></li>
+          <li><a href="https://www.linkedin.com/in/cash-gines-388b63234">LinkedIn</a></li>
+        </ul>
+      </div>
+      <p class="footer-meta">© 2026 Cash Gines · Southern Utah</p>
+    </div>
+  </footer>
+</body>
+</html>
