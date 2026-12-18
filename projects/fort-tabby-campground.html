@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fort Tabby Campground Booking CRM | Cash Gines</title>
-  <meta name="description" content="Case study and video: a Zoho CRM that brings bookings, payments, deposits and cleaning for a small Utah campground into one system.">
+  <meta name="description" content="Case study and video walkthrough: a Zoho CRM that brings bookings, payments, deposits and cleaning for a small Utah campground into one system.">
   <!-- Preview shown when this page is shared on LinkedIn -->
   <meta property="og:title" content="Building a booking CRM in Zoho for Fort Tabby campground">
   <meta property="og:description" content="How I replaced email, payment apps and spreadsheets with one system for bookings, deposits, cleaning and income.">
@@ -16,6 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
   <script src="../assets/js/data-model.js" defer></script>
+  <script src="../assets/js/video-series.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -49,12 +50,93 @@
     </section>
 
     <div class="wrap">
-      <section class="case-video" aria-label="Video overview">
-        <div class="media-frame">
-          <video controls preload="metadata" playsinline poster="../assets/img/fort-tabby-poster.jpg">
-            <source src="../assets/video/fort-tabby-overview.mp4" type="video/mp4">
-            Your browser can't play this video. <a href="../assets/video/fort-tabby-overview.mp4">Download the overview video</a>.
-          </video>
+      <section class="case-video video-series" aria-label="Video walkthrough series">
+        <div class="vs-player">
+          <div class="media-frame">
+            <video controls preload="metadata" playsinline poster="../assets/img/video/fort-tabby-overview.jpg" src="../assets/video/fort-tabby-overview.mp4"></video>
+          </div>
+          <div class="vs-caption" aria-live="polite">
+            <p class="vs-now">Part 1 of 7</p>
+            <h3 class="vs-cap-title">Overview</h3>
+            <p class="vs-cap-desc">A 30-second look at the system, from the contact form to the dashboard.</p>
+          </div>
+        </div>
+        <div class="vs-list">
+          <h2 class="vs-heading">Walkthrough series</h2>
+          <!-- To add a video: put the file in assets/video and set data-video to its path
+               (or paste a Loom or YouTube link). data-poster is the still shown before it plays. -->
+          <ol>
+              <li>
+                <button type="button" class="vs-item" data-video="../assets/video/fort-tabby-overview.mp4" data-poster="../assets/img/video/fort-tabby-overview.jpg" data-title="Overview">
+                  <span class="vs-num">1</span>
+                  <span class="vs-text">
+                    <span class="vs-title">Overview</span>
+                    <span class="vs-desc">A 30-second look at the system, from the contact form to the dashboard.</span>
+                    <span class="vs-meta"><span class="vs-length">0:34</span><span class="vs-soon">Coming soon</span></span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="vs-item" data-video="../assets/video/fort-tabby-introduction.mp4" data-poster="../assets/img/video/fort-tabby-introduction.jpg" data-title="Introduction and setup">
+                  <span class="vs-num">2</span>
+                  <span class="vs-text">
+                    <span class="vs-title">Introduction and setup</span>
+                    <span class="vs-desc">The problem, the Fort Tabby teamspace, and the units and packages behind every booking.</span>
+                    <span class="vs-meta"><span class="vs-length">1:36</span><span class="vs-soon">Coming soon</span></span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="vs-item" data-video="../assets/video/fort-tabby-new-guest.mp4" data-poster="../assets/img/video/fort-tabby-new-guest.jpg" data-title="A new guest reaches out">
+                  <span class="vs-num">3</span>
+                  <span class="vs-text">
+                    <span class="vs-title">A new guest reaches out</span>
+                    <span class="vs-desc">Filling in the branded contact form and finding the guest record it creates in the CRM.</span>
+                    <span class="vs-meta"><span class="vs-length">2:04</span><span class="vs-soon">Coming soon</span></span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="vs-item" data-video="../assets/video/fort-tabby-booking.mp4" data-poster="../assets/img/video/fort-tabby-booking.jpg" data-title="From inquiry to booking">
+                  <span class="vs-num">4</span>
+                  <span class="vs-text">
+                    <span class="vs-title">From inquiry to booking</span>
+                    <span class="vs-desc">Starting a reservation, the Blueprint stages and confirming the unit, dates and price.</span>
+                    <span class="vs-meta"><span class="vs-length">2:07</span><span class="vs-soon">Coming soon</span></span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="vs-item" data-video="../assets/video/fort-tabby-check-in.mp4" data-poster="../assets/img/video/fort-tabby-check-in.jpg" data-title="Check-in and payments">
+                  <span class="vs-num">5</span>
+                  <span class="vs-text">
+                    <span class="vs-title">Check-in and payments</span>
+                    <span class="vs-desc">Checking a guest in, collecting the deposit and recording payments against the stay.</span>
+                    <span class="vs-meta"><span class="vs-length">2:00</span><span class="vs-soon">Coming soon</span></span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="vs-item" data-video="../assets/video/fort-tabby-check-out.mp4" data-poster="../assets/img/video/fort-tabby-check-out.jpg" data-title="Check-out and cleaning">
+                  <span class="vs-num">6</span>
+                  <span class="vs-text">
+                    <span class="vs-title">Check-out and cleaning</span>
+                    <span class="vs-desc">Checking a guest out, the cleaning job and deposit task it creates, and logging the turnover.</span>
+                    <span class="vs-meta"><span class="vs-length">2:43</span><span class="vs-soon">Coming soon</span></span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="vs-item" data-video="../assets/video/fort-tabby-close-out.mp4" data-poster="../assets/img/video/fort-tabby-close-out.jpg" data-title="Close-out and dashboard">
+                  <span class="vs-num">7</span>
+                  <span class="vs-text">
+                    <span class="vs-title">Close-out and dashboard</span>
+                    <span class="vs-desc">Closing out the stay and the dashboard that updates with it.</span>
+                    <span class="vs-meta"><span class="vs-length">0:56</span><span class="vs-soon">Coming soon</span></span>
+                  </span>
+                </button>
+              </li>
+          </ol>
         </div>
       </section>
     </div>
@@ -103,8 +185,28 @@
 
 
         <h2>Project documents</h2>
-        <p>The system documentation I handed over with the build. It opens as a PDF in a new tab.</p>
+        <p>The deliverables I produced along the way, in the order the project ran. Each opens as a PDF in a new tab.</p>
         <ul class="docs">
+          <li>
+            <a class="doc-card" href="../assets/docs/fort-tabby-summary.pdf" target="_blank" rel="noopener">
+              <span class="doc-thumb"><img src="../assets/img/docs/fort-tabby-summary.jpg" alt="" loading="lazy"></span>
+              <span class="doc-body">
+                <span class="doc-title">Summary document</span>
+                <span class="doc-desc">How the business runs today, the full problem log and open questions.</span>
+                <span class="doc-meta">PDF · 6 pages</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="doc-card" href="../assets/docs/fort-tabby-workflow.pdf" target="_blank" rel="noopener">
+              <span class="doc-thumb"><img src="../assets/img/docs/fort-tabby-workflow.jpg" alt="" loading="lazy"></span>
+              <span class="doc-body">
+                <span class="doc-title">Current-state workflow</span>
+                <span class="doc-desc">Every step of a stay, from first contact to deposit refund, on both booking paths.</span>
+                <span class="doc-meta">PDF · 1 page</span>
+              </span>
+            </a>
+          </li>
           <li>
             <a class="doc-card" href="../assets/docs/fort-tabby-system-documentation.pdf" target="_blank" rel="noopener">
               <span class="doc-thumb"><img src="../assets/img/docs/fort-tabby-system-documentation.jpg" alt="" loading="lazy"></span>

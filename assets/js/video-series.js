@@ -1,6 +1,8 @@
 /* Video series on the case study. Each list item's data-video holds a
-   YouTube or Loom share link. Items without one show "Coming soon".
-   Nothing autoplays on page load. */
+   YouTube or Loom share link, or the path to a video file in the site
+   (for example ../assets/video/part-1.mp4). An optional data-poster sets
+   the still shown before a video file plays. Items without a video show
+   "Coming soon". Nothing autoplays on page load. */
 (function () {
   "use strict";
 
@@ -22,6 +24,11 @@
     return "";
   }
 
+  // True when the value points to a video file hosted with the site.
+  function isFile(value) {
+    return !!value && /\.(mp4|webm|m4v)([?#].*)?$/i.test(value.trim());
+  }
+
   function init() {
     var series = document.querySelector(".video-series");
     if (!series) return;
@@ -33,7 +40,8 @@
     var total = items.length;
 
     items.forEach(function (btn) {
-      var ready = !!embedUrl(btn.getAttribute("data-video"));
+      var v = btn.getAttribute("data-video");
+      var ready = isFile(v) || !!embedUrl(v);
       btn.classList.toggle("is-ready", ready);
       var len = btn.querySelector(".vs-length");
       if (len && !len.textContent.trim()) len.remove();
@@ -41,14 +49,30 @@
 
     function show(index, autoplay) {
       var btn = items[index];
-      var src = embedUrl(btn.getAttribute("data-video"), autoplay);
+      var value = btn.getAttribute("data-video");
+      var file = isFile(value) ? value.trim() : "";
+      var src = file ? "" : embedUrl(value, autoplay);
       var title = btn.getAttribute("data-title");
       items.forEach(function (b, i) {
         b.classList.toggle("is-active", i === index);
         b.setAttribute("aria-current", i === index ? "true" : "false");
       });
       frame.innerHTML = "";
-      if (src) {
+      if (file) {
+        var video = document.createElement("video");
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+        var poster = btn.getAttribute("data-poster");
+        if (poster) video.poster = poster;
+        video.src = file;
+        video.setAttribute("aria-label", title);
+        frame.appendChild(video);
+        if (autoplay) {
+          var p = video.play();
+          if (p && p.catch) p.catch(function () {});
+        }
+      } else if (src) {
         var iframe = document.createElement("iframe");
         iframe.src = src;
         iframe.title = title;
